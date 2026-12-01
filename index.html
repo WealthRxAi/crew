@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crew — a 6-week group of 5 men. You just show up.</title>
+  <meta name="description" content="A $99 paid reservation for a 6-week group of exactly 5 men. We match you, set the time and place, and send a weekly prompt. First wave is Florida first. Full refund if a group of 5 cannot be formed by the start date.">
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --line: #d9d0c2;
+      --forest: #2d5a3d;
+      --forest-ink: #f6f1e8;
+      --warn: #6b3d1f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    a { color: var(--forest); }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.85rem 1.25rem;
+      background: rgba(246,241,232,0.95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .logo { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; text-decoration: none; color: var(--ink); }
+    nav { display: flex; gap: 0.9rem; flex-wrap: wrap; font-size: 0.9rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+    .wide { max-width: 52rem; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.55rem); margin: 0 0 1rem; }
+    h2 { font-size: 1.55rem; margin: 2.6rem 0 0.9rem; }
+    h3 { font-size: 1.15rem; margin: 1.4rem 0 0.4rem; }
+    p, li { font-size: 1.05rem; }
+    .lede { font-size: 1.12rem; color: var(--muted); }
+    .hero { padding: 2.4rem 0 0.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0 0.4rem; }
+    .btn {
+      display: inline-block; text-decoration: none;
+      background: var(--forest); color: var(--forest-ink);
+      padding: 0.85rem 1.2rem; border-radius: 6px; font-weight: 600;
+    }
+    .btn-sec {
+      display: inline-block; text-decoration: none;
+      border: 1.5px solid var(--forest); color: var(--forest);
+      padding: 0.8rem 1.15rem; border-radius: 6px; font-weight: 600;
+      background: transparent;
+    }
+    .quotes { margin: 0; padding: 0; list-style: none; }
+    .quotes li {
+      background: var(--paper); border-left: 3px solid var(--forest);
+      padding: 0.85rem 1rem; margin: 0.7rem 0; color: var(--muted);
+    }
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .steps li {
+      counter-increment: step; position: relative;
+      padding: 0.4rem 0 0.9rem 2.6rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 0.35rem;
+      width: 1.7rem; height: 1.7rem; border-radius: 50%;
+      background: var(--forest); color: var(--forest-ink);
+      font-size: 0.9rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card, .demand, .founder, .intake, .faq details {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.1rem 1.15rem;
+      margin: 0.8rem 0;
+    }
+    .card.featured { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest) inset; }
+    .kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--forest); font-weight: 700; margin: 0 0 0.3rem; }
+    .grid { display: grid; gap: 0.7rem; }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .demand { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; }
+    .demand strong { font-size: 0.98rem; }
+    .demand span { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+    .status { font-size: 0.8rem; color: var(--forest); font-weight: 600; }
+    .offer {
+      background: var(--forest); color: var(--forest-ink);
+      border-radius: 10px; padding: 1.3rem 1.2rem; margin: 1.4rem 0;
+    }
+    .offer h2, .offer p, .offer li { color: var(--forest-ink); }
+    .offer h2 { margin-top: 0; }
+    .founder-photo {
+      width: 7rem; height: 7rem; border-radius: 50%;
+      background: #e8e0d2; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; text-align: center; padding: 0.6rem;
+    }
+    .faq details + details { margin-top: 0.55rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    .faq p { margin: 0.6rem 0 0; color: var(--muted); }
+    .intake label { display: block; font-size: 0.92rem; font-weight: 600; margin: 0.85rem 0 0.25rem; }
+    .intake input, .intake select, .intake textarea {
+      width: 100%; padding: 0.65rem 0.7rem; border: 1px solid var(--line);
+      border-radius: 6px; font: inherit; background: #fff;
+    }
+    .note { font-size: 0.92rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 1.25rem 2.5rem; color: var(--muted); font-size: 0.92rem; }
+    .fine { font-size: 0.9rem; color: var(--muted); }
+    ul.plain { padding-left: 1.15rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#top">Crew</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#week1">Week 1</a>
+      <a href="#wave">First wave</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <h1>Restart consistent lifting with four other men. You just show up.</h1>
+      <p class="lede">Crew is a $99 paid reservation for a 6-week group of exactly 5 men who share one goal. We match you, set the time and the place, and send a weekly prompt. Nobody has to organize it.</p>
+      <p>First wave is Florida first: Orlando, Miami, Tampa, and Jacksonville. Lift Crew is the starting point. Reset Crew and Local Crew are also part of this wave. Reservations close Sunday, December 20, 2026, at 6:00pm ET. The first week starts the week of Monday, December 28, 2026.</p>
+      <div class="cta-row">
+        <a class="btn" href="#reserve">Reservations open soon</a>
+        <a class="btn-sec" href="#week1">See Reset and Local</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>The problem, in the words men are already using</h2>
+      <p class="fine">These are paraphrased themes from recent public posts, not testimonials, and not attributed to anyone.</p>
+      <ul class="quotes">
+        <li>“I’m in my early 30s, I work from home, and I spend most of my time alone.”</li>
+        <li>“Everyone flakes after the one-off event. I haven’t had a solid friend group since high school, and it gets harder the older you get.”</li>
+        <li>“It’s hard to make friends as an adult man if you’re even remotely responsible. There is just no time, and I don’t want to be the one who organizes.”</li>
+        <li>“I really need to get back to the gym. It’s been months.”</li>
+      </ul>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>You reserve a spot. $99 holds it. You give us your city, ZIP, Crew type, age, the windows you can actually show up, and, for Lift, the gym you already use, if any.</li>
+        <li>We match a group of exactly 5. Same Crew, same city within about 15 miles or online, age within about 7 years, and overlapping availability.</li>
+        <li>We set the time and the place. You do not vote, and you do not host. You show up for 6 weeks. We send a weekly prompt.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>What happens after you pay</h2>
+      <p class="fine">All times are America/New_York.</p>
+      <ol class="steps">
+        <li>Within 24 hours of payment: a confirmation email restating your city, Crew type, and availability.</li>
+        <li>Sunday, December 20, 2026, 6:00pm ET: reservations for this wave close.</li>
+        <li>Tuesday, December 22, 2026, 6:00pm ET: we finish matching. You are either in a locked group of 5, or still unmatched.</li>
+        <li>Wednesday, December 23, 2026: intro message with your four other members, the standing day and time, and the week-1 place or video link.</li>
+        <li>Week of Monday, December 28, 2026: first session, at that locked time.</li>
+        <li>Monday, December 28, 2026, 6:00pm ET: if you are not in a locked group of exactly 5, you get a full refund. That is the only refund.</li>
+      </ol>
+    </section>
+
+    <section id="week1">
+      <h2>Week 1 is already decided</h2>
+      <p>You do not pick the venue. The group does not vote. We apply a fixed rule and send the result in the December 23 intro.</p>
+
+      <article class="card featured">
+        <p class="kicker">Featured · Lift Crew</p>
+        <h3>Lift Crew</h3>
+        <p>A 45-minute session at a fixed day and time, set from the overlapping windows of the 5.</p>
+        <p><strong>Where:</strong> if at least 3 of the 5 already use the same gym, we meet there. Otherwise we meet at the public outdoor fitness park nearest the geographic midpoint of the group, using the ZIPs you give us. We do not have gym partnerships, guest passes, or discounts. If the chosen gym is one you do not belong to, you are responsible for your own access, or you can tell us before week 1 and we will use the public outdoor option for the group.</p>
+        <p><strong>The 45-minute template:</strong> 5 minutes of names and a short warmup, 30 minutes of a simple shared session (or your own simple plan, side by side), 10 minutes to confirm next week at the same time and place. This is not a custom training program and not coaching.</p>
+      </article>
+
+      <article class="card" id="reset">
+        <h3>Reset Crew</h3>
+        <p>A 45-minute video call at a fixed day and time, set from the overlapping windows of the 5. We send the link. We run a set agenda, so nobody has to host or invent the conversation.</p>
+        <p><strong>Week-1 agenda:</strong> 5 minutes of names, 15 minutes to each name three current obligations, 15 minutes of questions only (no advice, and no one votes on anyone else’s life), 10 minutes to confirm the same call time for the next five weeks. This is not therapy and not career counseling.</p>
+      </article>
+
+      <article class="card" id="local">
+        <h3>Local Crew</h3>
+        <p>A 45-minute in-person hang at a fixed day and time, set from the overlapping windows of the 5. We choose a public coffee spot nearest the geographic midpoint of the group, using the ZIPs you give us. Public places only. We tell you the exact spot in the December 23 intro.</p>
+      </article>
+    </section>
+
+    <section id="wave">
+      <h2>First-wave status</h2>
+      <p class="fine">Paid reservations toward a group of 5. These counts are 0 until a real payment is recorded in the Crew Tracker. “Forming now” means the group is not locked yet.</p>
+      <div class="wide" style="max-width:none">
+        <div class="demand"><strong>Orlando Lift</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Orlando Reset</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Orlando Local</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Miami Lift</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Miami Reset</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Miami Local</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Tampa Lift</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Tampa Reset</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Tampa Local</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Jacksonville Lift</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Jacksonville Reset</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Jacksonville Local</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Online Lift</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+        <div class="demand"><strong>Online Reset</strong><span><span class="status">forming now</span> · 0 of 5 reserved</span></div>
+      </div>
+      <p class="fine">Local Crew is in-person only. Online is available for Lift and Reset if you opt in, or if you are outside the first-wave cities. First wave is capped at 60 paid reservations.</p>
+    </section>
+
+    <section class="offer">
+      <h2>The offer</h2>
+      <ul class="plain">
+        <li>$99 paid reservation.</li>
+        <li>6 weeks.</li>
+        <li>Exactly 5 men.</li>
+        <li>One shared goal: Lift, Reset, or Local.</li>
+        <li>We handle matching, the standing time, the week-1 place or link, and a weekly prompt.</li>
+      </ul>
+      <p><strong>Refund terms, stated exactly:</strong> you get a full refund if a group of 5 cannot be formed by the start date.</p>
+      <p>The official start date for this wave is the week of Monday, December 28, 2026. The official refund decision is Monday, December 28, 2026, at 6:00pm ET. After a group of 5 is locked and the start date has passed, missed sessions are not refunded.</p>
+    </section>
+
+    <section>
+      <h2>Who is behind this</h2>
+      <div class="founder">
+        <p>I’m Salman. I built Crew because organizing always falls on one guy, and then the group fades. I wanted a group of exactly five men with one shared goal, where the matching, the time, and the weekly prompt are already handled, so nobody has to host.</p>
+        <p>Crew is a product of LLCreativity LLC. Payments will be handled by Stripe.</p>
+        <p>Salman, founder</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Matching, safety, and data</h2>
+      <p>We match on city (within about 15 miles, or online), the same Crew type, age within about 7 years, and overlapping availability. That is the filter. We do not run background checks.</p>
+      <p>In-person sessions are in public places only. Harassment, threats, or sexual misconduct get a one-strike removal from the group. We do not mid-cycle reshuffle as a standard feature in wave 1, and we do not refund for a personality mismatch after a group of 5 has started.</p>
+      <p>This is not a cult, an MLM, a coaching funnel, or a dating product. There is no upline, no recruiting, and no second product you have to buy. Official Crew ends after 6 weeks. If the five of you want to keep meeting, that is your choice.</p>
+      <p>We use the information you give us to take payment, confirm your reservation, match the group, set the time and place, and run the 6 weeks. We do not sell it. The other four men in your Crew will see your first name and whatever you choose to share in the group.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details class="faq"><summary>Who are you, and is this a scam?</summary><p>I’m Salman, and the legal entity is LLCreativity LLC. You pay through Stripe, not in a chat. The only guarantee is a full refund if a group of 5 cannot be formed by the start date. If that is not enough, do not reserve.</p></details>
+      <details class="faq"><summary>What if the other guys are awkward?</summary><p>We match on city, goal, age band, and time. We cannot promise personality. Groups are 5, not a crowd. In-person meets are in public. You can leave a session if it feels off. Harassment gets a one-strike removal. There is no refund for a vibe mismatch after a group of 5 has started.</p></details>
+      <details class="faq"><summary>Where do we lift, and do I need a gym membership?</summary><p>If 3 or more of the 5 already use the same gym, we meet there. If not, we meet at the public outdoor fitness park nearest the group’s midpoint. You do not need a new membership to join Lift Crew. We do not arrange guest passes or gym deals.</p></details>
+      <details class="faq"><summary>Why pay $99 instead of using a free Meetup or run club?</summary><p>Those can work, and you should use them if they already solve this. You are paying for a group of exactly 5 that is already matched, already scheduled, and already told where to be, so nobody has to organize it. If we cannot form the group of 5 by the start date, you get a full refund. There is no cheaper deposit tier in wave 1.</p></details>
+      <details class="faq"><summary>Will enough guys in my city sign up?</summary><p>We do not invent demand. The status board above shows real paid reservations, which are 0 until someone pays. First wave is Florida first, capped at 60 spots. If your group of 5 does not form by December 28, 2026, at 6:00pm ET, you get a full refund.</p></details>
+      <details class="faq"><summary>What would my friends think?</summary><p>It is a small group with a standing time and a simple public meetup or a video call. There is no recruiting and no course. If the idea of paying $99 to reserve a structured 6-week group feels off to you, do not reserve.</p></details>
+      <details class="faq"><summary>I don’t have time.</summary><p>Then this may not be a fit. You need one weekly window you can protect for 6 weeks. If you cannot name that window, do not reserve.</p></details>
+      <details class="faq"><summary>What if I’m not in Florida?</summary><p>First wave is Orlando, Miami, Tampa, and Jacksonville, then expand. You can opt into an online Lift or Reset Crew. Local Crew is in-person only.</p></details>
+      <details class="faq"><summary>Why is AI involved?</summary><p>The AI is not a sixth member, and it is not there to be your friend. It helps with matching, setting the time, and sending the weekly prompt. The Crew is the 5 men.</p></details>
+    </section>
+
+    <section id="reserve">
+      <h2>Reserve</h2>
+      <div class="intake">
+        <p><strong>Reservations open soon — payment link going live shortly.</strong></p>
+        <p>Reservations close Sunday, December 20, 2026, at 6:00pm ET. There is no checkout on this page yet. When reservations open, a spot will be a $99 payment through Stripe, and you will be asked for name, email, city, ZIP, age, Crew type, availability windows, whether online is OK if a local group of 5 cannot be formed, and, for Lift, the gym you already use, if any.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="padding-bottom:0">
+      <p>Crew is a product of LLCreativity LLC. First wave starts the week of December 28, 2026. Full refund if a group of 5 cannot be formed by the start date.</p>
+    </div>
+  </footer>
+</body>
+</html>
